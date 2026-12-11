@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from .models import Categoria, Producto, Cliente
 from .forms import CategoriaForm, ProductoForm, ClienteForm
 
@@ -15,8 +16,11 @@ def inicio(request):
     })
 # ---------- CATEGORÍAS (CRUD) ----------
 def lista_categorias(request):
+    buscar = request.GET.get('buscar', '').strip()
     categorias = Categoria.objects.all()
-    return render(request, 'tienda/categorias/lista.html', {'categorias': categorias})
+    if buscar:
+        categorias = categorias.filter(Q(nombre__icontains=buscar) | Q(descripcion__icontains=buscar))
+    return render(request, 'tienda/categorias/lista.html', {'categorias': categorias, 'buscar': buscar})
 
 @login_required
 def crear_categoria(request):
@@ -54,8 +58,15 @@ def eliminar_categoria(request, pk):
 
 # ---------- PRODUCTOS (CRUD) ----------
 def lista_productos(request):
-    productos = Producto.objects.all()
-    return render(request, 'tienda/productos/lista.html', {'productos': productos})
+    buscar = request.GET.get('buscar', '').strip()
+    productos = Producto.objects.select_related('categoria').all()
+    if buscar:
+        productos = productos.filter(
+            Q(nombre__icontains=buscar)
+            | Q(categoria__nombre__icontains=buscar)
+            | Q(descripcion__icontains=buscar)
+        )
+    return render(request, 'tienda/productos/lista.html', {'productos': productos, 'buscar': buscar})
 
 @login_required
 def crear_producto(request):
@@ -94,8 +105,15 @@ def eliminar_producto(request, pk):
 # ---------- CLIENTES (CRUD) ----------
 @login_required
 def lista_clientes(request):
+    buscar = request.GET.get('buscar', '').strip()
     clientes = Cliente.objects.all().order_by('nombre')
-    return render(request, 'tienda/clientes/lista.html', {'clientes': clientes})
+    if buscar:
+        clientes = clientes.filter(
+            Q(nombre__icontains=buscar)
+            | Q(email__icontains=buscar)
+            | Q(telefono__icontains=buscar)
+        )
+    return render(request, 'tienda/clientes/lista.html', {'clientes': clientes, 'buscar': buscar})
 
 @login_required
 def crear_cliente(request):

@@ -2,8 +2,18 @@
 {% block title %}Clientes{% endblock %}
 {% block content %}
 <div class="card">
-    <h2>Lista de Clientes</h2>
-    <a href="{% url 'crear_cliente' %}" class="btn btn-success">+ Nuevo Cliente</a>
+    <div class="breadcrumb no-print"><a href="{% url 'inicio' %}">Inicio</a><span>/</span><span>Clientes</span></div>
+    <div class="page-header">
+        <h1>Clientes</h1>
+        <div class="actions no-print"><a href="{% url 'crear_cliente' %}" class="btn btn-success">+ Nuevo cliente</a></div>
+    </div>
+    <form method="get" class="search-form no-print" role="search">
+        <label for="buscar-clientes" class="no-print">Buscar clientes</label>
+        <input id="buscar-clientes" class="form-control" type="search" name="buscar" value="{{ buscar }}" placeholder="Nombre, correo o teléfono">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+        {% if buscar %}<a class="btn btn-secondary" href="{% url 'lista_clientes' %}">Limpiar</a>{% endif %}
+    </form>
+    <div class="table-wrap">
     <table>
         <thead>
             <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr>
@@ -22,9 +32,10 @@
                 </td>
             </tr>
             {% empty %}
-            <tr><td colspan="6">No hay clientes registrados.</td></tr>
+            <tr><td colspan="6"><div class="empty-state">No hay clientes{% if buscar %} que coincidan con "{{ buscar }}"{% else %} registrados{% endif %}.</div></td></tr>
             {% endfor %}
         </tbody>
     </table>
+    </div>
 </div>
 {% endblock %}

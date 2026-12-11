@@ -7,74 +7,12 @@
     <title>{% block title %}Mi Negocio{% endblock %}</title>
     <!-- Carga tu archivo CSS externo si lo necesitas -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: var(--color-background); color: var(--color-text); display: flex; flex-direction: column; min-height: 100vh; }
-       
-        /* Header y Navegación */
-        header.site-header {
-            background: var(--color-primary); color: #fff; padding: 15px 30px;
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        }
-        header.site-header h1 a { font-size: 22px; color: #fff; text-decoration: none; }
-        header.site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: 15px; }
-        header.site-header nav a {
-            color: #fff; text-decoration: none; font-weight: bold;
-        }
-        header.site-header nav a:hover { color: var(--color-maize); }
-        .user-greeting { color: var(--color-maize); font-weight: bold; }
-
-        /* Contenedor principal */
-        main.container { max-width: 1100px; width: 100%; margin: 30px auto; padding: 0 20px; flex: 1; }
-        .card {
-            background: var(--color-surface); border-radius: 8px; padding: 20px;
-            box-shadow: var(--shadow-card); margin-bottom: 20px;
-        }
-
-        /* Botones */
-        .btn {
-            display: inline-block; padding: 10px 16px; border-radius: 6px;
-            text-decoration: none; color: #fff; font-weight: bold; border: none;
-            cursor: pointer; font-size: 14px; margin: 2px;
-        }
-        .btn-primary { background: var(--color-primary); }
-        .btn-success { background: #16a34a; }
-        .btn-danger { background: var(--color-danger); }
-        .btn-warning { background: var(--color-maize); color: var(--color-text); }
-        .btn-secondary { background: var(--color-secondary); }
-        .btn:hover { opacity: 0.9; }
-
-        /* Tablas */
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--color-border); }
-        th { background: #fff4bf; }
-
-        /* Mensajes de Django */
-        .messages { list-style: none; margin-bottom: 15px; }
-        .messages li { padding: 12px; border-radius: 6px; margin-bottom: 8px; font-weight: bold; }
-        .messages .success { background: #dcfce7; color: #166534; }
-        .messages .error { background: #fee2e2; color: #991b1b; }
-        .messages .warning { background: #fef3c7; color: #92400e; }
-        .messages .info { background: #e0f2fe; color: #075985; }
-
-        /* Formularios */
-        .form-control {
-            width: 100%; padding: 10px; margin-bottom: 12px;
-            border: 1px solid var(--color-border); border-radius: 6px; font-size: 14px;
-        }
-        .form-check-input { margin-right: 8px; }
-        form label { font-weight: bold; display: block; margin-bottom: 4px; }
-        form p { margin-bottom: 12px; }
-
-        /* Footer */
-        footer.site-footer { text-align: center; padding: 20px; color: var(--color-muted); font-size: 13px; margin-top: auto; }
-    </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <header class="site-header">
-        <h1><a href="{% url 'inicio' %}" class="logo">🛒 Mi Negocio</a></h1>
+    <header class="site-header no-print">
         <nav>
+            <a href="{% url 'inicio' %}" class="logo" aria-label="Ir al inicio">Mi Negocio</a>
             <a href="{% url 'inicio' %}">Inicio</a>
             <a href="{% url 'lista_productos' %}">Productos</a>
             <a href="{% url 'lista_categorias' %}">Categorías</a>
@@ -95,7 +33,7 @@
 
     <main class="container">
         {% if messages %}
-            <ul class="messages">
+            <ul class="messages no-print">
                 {% for message in messages %}
                     <li class="message {{ message.tags }}">{{ message }}</li>
                 {% endfor %}
@@ -105,7 +43,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer no-print">
         <p>Proyecto Integrador - Software que Crece con tu Negocio &copy; {% now "Y" %}</p>
     </footer>
 </body>
